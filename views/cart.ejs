@@ -1,0 +1,65 @@
+<%- include('./partials/header') %>
+
+<div class="w-full min-h-screen px-20 py-20">
+
+    <h2 class="text-3xl font-bold mb-8">Your Cart</h2>
+
+    <% if (cartProducts.length === 0) { %>
+        <p>Your cart is empty.</p>
+    <% } else { %>
+
+        <!-- Cart items vertical list -->
+        <div class="flex flex-col gap-4">
+            <% cartProducts.forEach(function(item) { %>
+                <% const product = item.product; %>
+                <div class="flex items-center justify-between border-b py-3">
+                    <div class="flex items-center gap-4">
+                        <!-- Product Image -->
+                        <% if (product.image) { %>
+                            <img class="w-20 h-20 object-contain rounded-md"
+                                 src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                                 alt="<%= product.name %>">
+                        <% } else { %>
+                            <div class="w-20 h-20 bg-gray-200 flex items-center justify-center rounded-md">
+                                No Image
+                            </div>
+                        <% } %>
+
+                        <!-- Product Name -->
+                        <div>
+                            <h3 class="font-semibold text-lg"><%= product.name %></h3>
+                            <p class="text-gray-600">₹ <%= product.price %></p>
+                        </div>
+                    </div>
+
+                    <!-- Quantity controls -->
+                    <div class="flex items-center gap-2">
+                        <a href="/cart/decrement/<%= product._id %>" class="w-7 h-7 bg-gray-200 rounded-full flex items-center justify-center ri-subtract-line"></a>
+                        <div class="px-2 py-1 bg-gray-100 rounded"><%= item.quantity %></div>
+                        <a href="/cart/increment/<%= product._id %>" class="w-7 h-7 bg-gray-200 rounded-full flex items-center justify-center ri-add-line"></a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- Cart Total -->
+        <div class="flex justify-end mt-8">
+            <h3 class="text-xl font-bold">Total: ₹ <%= total %></h3>
+        </div>
+
+        <!-- Flash messages -->
+        <% if (success) { %>
+            <div class="mt-4 p-3 bg-green-100 text-green-800 rounded">
+                <%= success %>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="mt-4 p-3 bg-red-100 text-red-800 rounded">
+                <%= error %>
+            </div>
+        <% } %>
+
+    <% } %>
+</div>
+
+<%- include('./partials/footer') %>
